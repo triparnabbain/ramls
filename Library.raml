@@ -1,0 +1,96 @@
+#%RAML 1.0
+title: Library API
+version: v1
+baseUri: https://api.example.com/{version}
+mediaType: application/json
+
+types:
+  Book:
+    type: object
+    properties:
+      id:
+        type: integer
+        description: Unique identifier for the book
+      title:
+        type: string
+        description: Title of the book
+      author:
+        type: string
+        description: Name of the author
+      published:
+        type: date-only
+        description: Publication date
+      tags:
+        type: array
+        items: string
+        description: Keywords associated with the book
+
+/books:
+  get:
+    description: Retrieve a list of all books
+    responses:
+      200:
+        body:
+          application/json:
+            type: Book[]
+            example:
+              - id: 1
+                title: "The Great Gatsby"
+                author: "F. Scott Fitzgerald"
+                published: 1925-04-10
+                tags: ["classic", "novel"]
+              - id: 2
+                title: "1984"
+                author: "George Orwell"
+                published: 1949-06-08
+                tags: ["dystopia", "political"]
+  post:
+    description: Create a new book entry
+    body:
+      application/json:
+        type: Book
+        example:
+          title: "To Kill a Mockingbird"
+          author: "Harper Lee"
+          published: 1960-07-11
+          tags: ["classic", "social"]
+    responses:
+      201:
+        description: Book created successfully
+        body:
+          application/json:
+            type: Book
+
+/books/{bookId}:
+  uriParameters:
+    bookId:
+      type: integer
+      description: Identifier of the book to fetch or modify
+  get:
+    description: Retrieve a single book by its ID
+    responses:
+      200:
+        body:
+          application/json:
+            type: Book
+      404:
+        description: Book not found
+  patch:
+    description: Update one or more fields of a book
+    body:
+      application/json:
+        type: Book
+    responses:
+      200:
+        body:
+          application/json:
+            type: Book
+      404:
+        description: Book not found
+  delete:
+    description: Remove a book from the library
+    responses:
+      204:
+        description: Book deleted successfully
+      404:
+        description: Book not found
